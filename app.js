@@ -88,8 +88,11 @@ function showImage(index){
 all('[data-open]').forEach(b=>b.onclick=()=>showImage(Number(b.dataset.open)));
 $('#viewer .prev').onclick=()=>showImage(current-1);
 $('#viewer .next').onclick=()=>showImage(current+1);
-all('[data-film]').forEach(b=>b.onclick=()=>{
+all('[data-film]').forEach(b=>b.onclick=e=>{
+  if(e.button!==0||e.ctrlKey||e.shiftKey||e.altKey||e.metaKey||!viewer.showModal)return;
   const film=$('#films [data-film="'+b.dataset.film+'"]');
+  if(!film)return;
+  e.preventDefault();
   photo.hidden=true;video.hidden=false;$('#viewer .arrows').hidden=true;
   caption.textContent=film.querySelector('span').textContent;
   video.poster=film.querySelector('img').src;
