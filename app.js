@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const nav=$('nav'),menu=$('#menu'),scene=$('.scene'),thumbs=all('.thumbs button'),shots=all('#shots button');
-const viewer=$('#viewer'),video=$('video'),photo=$('#photo'),caption=$('#caption');
+const viewer=$('#viewer'),video=$('#viewer video'),photo=$('#photo'),caption=$('#caption');
 let slide=0,current=0;
 const wrap=(i,size)=>(i+size)%size;
 function menuOpen(open){
@@ -19,7 +19,8 @@ function changeSlide(index){
   slide=wrap(index,thumbs.length);
   const src=shots[slide].querySelector('img');
   scene.dataset.slide=slide;
-  $('.scene-img').src=src.src;$('.scene-img').alt=src.alt;
+  const hero=$('.scene-img');
+  hero.srcset=src.srcset;hero.src=src.src;hero.alt=src.alt;
   thumbs.forEach((b,i)=>b.setAttribute('aria-pressed',i===slide));
 }
 thumbs.forEach((b,i)=>b.onclick=()=>changeSlide(i));

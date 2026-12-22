@@ -2,9 +2,13 @@ https://lexsignal-eu.github.io/dispoil/weapons/
 https://lexsignal-eu.github.io/dispoil/maps/
 https://lexsignal-eu.github.io/dispoil/mechanics/
 https://lexsignal-eu.github.io/dispoil/playtest/
+https://lexsignal-eu.github.io/dispoil/sorting-raid/
+https://lexsignal-eu.github.io/dispoil/laboratory-raid/
 https://lexsignal-eu.github.io/dispoil/
 https://lexsignal-eu.github.io/dispoil/ru/weapons/
 https://lexsignal-eu.github.io/dispoil/ru/maps/
 https://lexsignal-eu.github.io/dispoil/ru/mechanics/
 https://lexsignal-eu.github.io/dispoil/ru/playtest/
+https://lexsignal-eu.github.io/dispoil/ru/sorting-raid/
+https://lexsignal-eu.github.io/dispoil/ru/laboratory-raid/
 https://lexsignal-eu.github.io/dispoil/ru/
