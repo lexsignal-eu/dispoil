@@ -9,12 +9,12 @@ function menuOpen(open){
 }
 menu.onclick=()=>menuOpen(!nav.classList.contains('open'));
 document.addEventListener('click',e=>{if(!menu.contains(e.target))menuOpen(false)});
-const links=all('nav a');
+const links=all('nav a[href^="#"]');
 function position(){
   const active=links.filter(a=>$(a.hash).getBoundingClientRect().top<=window.innerHeight*.36).pop();
   for(const a of links)a.classList.toggle('active',a===active);
 }
-position();addEventListener('scroll',position,{passive:true});
+if(links.length){position();addEventListener('scroll',position,{passive:true})}
 function changeSlide(index){
   slide=wrap(index,thumbs.length);
   const src=shots[slide].querySelector('img');
@@ -23,15 +23,19 @@ function changeSlide(index){
   thumbs.forEach((b,i)=>b.setAttribute('aria-pressed',i===slide));
 }
 thumbs.forEach((b,i)=>b.onclick=()=>changeSlide(i));
-$('.hero .prev').onclick=()=>changeSlide(slide-1);
-$('.hero .next').onclick=()=>changeSlide(slide+1);
+if(scene){
+  $('.hero .prev').onclick=()=>changeSlide(slide-1);
+  $('.hero .next').onclick=()=>changeSlide(slide+1);
+}
 function toggleGallery(film){
   $('#shots').hidden=film;$('#films').hidden=!film;
   $('#photos').setAttribute('aria-pressed',!film);
   $('#videos').setAttribute('aria-pressed',film);
 }
-$('#videos').onclick=()=>toggleGallery(true);
-$('#photos').onclick=()=>toggleGallery(false);
+if($('#films')){
+  $('#videos').onclick=()=>toggleGallery(true);
+  $('#photos').onclick=()=>toggleGallery(false);
+}
 function showImage(index){
   current=wrap(index,shots.length);
   const button=shots[current],img=button.querySelector('img');
@@ -60,9 +64,9 @@ document.addEventListener('keydown',e=>{
   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
   const d=e.key==='ArrowLeft'?-1:1;
   if(viewer.open){if(!photo.hidden)showImage(current+d)}
-  else if($('.slider').contains(document.activeElement))changeSlide(slide+d);
+  else if($('.slider')?.contains(document.activeElement))changeSlide(slide+d);
 });
-$('.copy').onclick=async()=>{
+if($('.copy'))$('.copy').onclick=async()=>{
   const text=$('.copy span'),ru=document.documentElement.lang==='ru';
   try{
     await navigator.clipboard.writeText(text.textContent);

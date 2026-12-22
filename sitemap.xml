@@ -1,2 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://lexsignal-eu.github.io/dispoil/</loc></url><url><loc>https://lexsignal-eu.github.io/dispoil/ru/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://lexsignal-eu.github.io/dispoil/weapons/</loc></url>
+<url><loc>https://lexsignal-eu.github.io/dispoil/maps/</loc></url>
+<url><loc>https://lexsignal-eu.github.io/dispoil/mechanics/</loc></url>
+<url><loc>https://lexsignal-eu.github.io/dispoil/playtest/</loc></url>
+<url><loc>https://lexsignal-eu.github.io/dispoil/</loc></url>
+<url><loc>https://lexsignal-eu.github.io/dispoil/ru/weapons/</loc></url>
+<url><loc>https://lexsignal-eu.github.io/dispoil/ru/maps/</loc></url>
+<url><loc>https://lexsignal-eu.github.io/dispoil/ru/mechanics/</loc></url>
+<url><loc>https://lexsignal-eu.github.io/dispoil/ru/playtest/</loc></url>
+<url><loc>https://lexsignal-eu.github.io/dispoil/ru/</loc></url>
+</urlset>
