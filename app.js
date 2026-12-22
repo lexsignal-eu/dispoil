@@ -3,6 +3,46 @@ const nav=$('nav'),menu=$('#menu'),scene=$('.scene'),thumbs=all('.thumbs button'
 const viewer=$('#viewer'),video=$('#viewer video'),photo=$('#photo'),caption=$('#caption');
 let slide=0,current=0;
 const wrap=(i,size)=>(i+size)%size;
+const feature=$('video.feature');
+if(feature){
+  const moments=all('.moments a');
+  const language=$('a.lang'), alternate=language.href;
+  const start=a=>Number(a.dataset.time);
+  let selected;
+  function highlight(){
+    const active=moments.filter(a=>start(a)<=feature.currentTime).pop();
+    if(active===selected)return;
+    selected?.removeAttribute('aria-current');
+    active?.setAttribute('aria-current','time');
+    selected=active;
+  }
+  function jump(autoplay){
+    const param=new URL(location.href).searchParams.get('t');
+    const link=moments.find(a=>a.dataset.time===param);
+    language.href=alternate+(link?link.search:'');
+    const seconds=link?start(link):0;
+    if(seconds || feature.readyState || autoplay){
+      if(!feature.readyState)feature.preload='auto';
+      feature.currentTime=seconds;
+    }
+    highlight();
+    if(autoplay){
+      if(feature.getBoundingClientRect().top<$('header').offsetHeight)
+        feature.scrollIntoView({block:'start'});
+      feature.play().catch(()=>{ /* Native controls remain available. */ });
+    }
+  }
+  for(const a of moments)a.addEventListener('click',e=>{
+    if(e.button!==0||e.ctrlKey||e.shiftKey||e.altKey||e.metaKey)return;
+    e.preventDefault();
+    if(location.href!==a.href)history.pushState(null,'',a.href);
+    jump(true);
+  });
+  feature.addEventListener('timeupdate',highlight);
+  feature.addEventListener('seeked',highlight);
+  window.addEventListener('popstate',()=>jump(false));
+  jump(false);
+}
 function menuOpen(open){
   nav.classList.toggle('open',open);
   menu.setAttribute('aria-expanded',open);
