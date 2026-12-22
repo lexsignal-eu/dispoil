@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lexsignal-eu.github.io/dispoil/sitemap.xml
